@@ -38,11 +38,20 @@ class GeekTrackerApp extends StatelessWidget {
     return MaterialApp.router(
       title: 'Geek Tracker',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
+            theme: ThemeData(
         useMaterial3: true,
-        colorSchemeSeed: Colors.deepPurple,
         brightness: Brightness.dark,
+        colorSchemeSeed: Colors.deepPurple,
+        scaffoldBackgroundColor: const Color(0xFF0E0E14),
+        appBarTheme: const AppBarTheme(
+          backgroundColor: Color(0xFF0E0E14),
+          elevation: 0,
+        ),
+        cardTheme: const CardThemeData(
+          color: Color(0xFF171721),
+        ),
       ),
+
       routerConfig: _router,
     );
   }

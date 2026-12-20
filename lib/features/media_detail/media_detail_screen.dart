@@ -188,6 +188,7 @@ class _MediaDetailScreenState extends ConsumerState<MediaDetailScreen> {
                 children: [
                   for (final tag in UserTag.values)
                     FilterChip(
+                      showCheckmark: false,
                       avatar: Icon(tag.icon, size: 18, color: tag.color),
                       label: Text(tag.label),
                       selected: progress.tags.contains(tag),

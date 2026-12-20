@@ -24,7 +24,7 @@ class UniversesScreen extends ConsumerWidget {
           padding: const EdgeInsets.all(16),
           gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
             maxCrossAxisExtent: 520,
-            mainAxisExtent: 200,
+            mainAxisExtent: 220,
             crossAxisSpacing: 16,
             mainAxisSpacing: 16,
           ),
@@ -51,71 +51,107 @@ class _UniverseCard extends StatelessWidget {
 
     return Card(
       clipBehavior: Clip.antiAlias,
+      elevation: 0,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+        side: BorderSide(color: accent.withValues(alpha: 0.35), width: 1.2),
+      ),
       child: InkWell(
         onTap: () => context.push('/universe/${universe.id}'),
-        child: Row(
-          children: [
-            Container(width: 6, color: accent),
-            Expanded(
-              child: Padding(
-                padding: const EdgeInsets.all(16),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
+        child: Container(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              colors: [
+                accent.withValues(alpha: 0.14),
+                Colors.transparent,
+              ],
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+            ),
+          ),
+          padding: const EdgeInsets.all(18),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    child: Text(
                       universe.name,
-                      style: theme.textTheme.titleLarge,
+                      style: theme.textTheme.titleLarge?.copyWith(
+                        fontWeight: FontWeight.bold,
+                      ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
-                    const SizedBox(height: 4),
-                    Text(
-                      universe.description,
-                      style: theme.textTheme.bodySmall,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
+                  ),
+                  const SizedBox(width: 8),
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 10,
+                      vertical: 4,
                     ),
-                    const Spacer(),
-                    Row(
-                      children: [
-                        _StatPill(
-                          icon: Icons.movie_outlined,
-                          text: 'Film ${stats.watchedMovies}/${stats.movies}',
-                        ),
-                        const SizedBox(width: 16),
-                        _StatPill(
-                          icon: Icons.tv,
-                          text: 'Dizi ${stats.watchedSeries}/${stats.series}',
-                        ),
-                        const Spacer(),
-                        Text('${stats.total} yapım',
-                            style: theme.textTheme.labelMedium),
-                      ],
+                    decoration: BoxDecoration(
+                      color: accent.withValues(alpha: 0.2),
+                      borderRadius: BorderRadius.circular(20),
                     ),
-                    const SizedBox(height: 10),
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(4),
-                      child: LinearProgressIndicator(
-                        value: stats.completion,
-                        minHeight: 8,
+                    child: Text(
+                      '%${stats.percent}',
+                      style: theme.textTheme.labelMedium?.copyWith(
                         color: accent,
+                        fontWeight: FontWeight.bold,
                       ),
                     ),
-                    const SizedBox(height: 4),
-                    Text(
-                      '${stats.watched}/${stats.total} izlendi • %${stats.percent}',
-                      style: theme.textTheme.labelMedium,
-                    ),
-                  ],
+                  ),
+                ],
+              ),
+              const SizedBox(height: 6),
+              Text(
+                universe.description,
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
+                maxLines: 3, 
+                overflow: TextOverflow.ellipsis,
+              ),
+              const Spacer(),
+              Row(
+                children: [
+                  _StatPill(
+                    icon: Icons.movie_outlined,
+                    text: 'Film ${stats.watchedMovies}/${stats.movies}',
+                  ),
+                  const SizedBox(width: 14),
+                  _StatPill(
+                    icon: Icons.tv,
+                    text: 'Dizi ${stats.watchedSeries}/${stats.series}',
+                  ),
+                  const Spacer(),
+                  Text(
+                    '${stats.watched}/${stats.total} izlendi',
+                    style: theme.textTheme.labelSmall,
+                  ),
+                ],
+              ),
+              const SizedBox(height: 10),
+              ClipRRect(
+                borderRadius: BorderRadius.circular(6),
+                child: LinearProgressIndicator(
+                  value: stats.completion,
+                  minHeight: 8,
+                  color: accent,
+                  backgroundColor: accent.withValues(alpha: 0.15),
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
   }
 }
+
 
 class _StatPill extends StatelessWidget {
   final IconData icon;

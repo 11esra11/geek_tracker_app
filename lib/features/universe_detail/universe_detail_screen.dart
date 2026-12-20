@@ -32,6 +32,8 @@ class _UniverseDetailScreenState extends ConsumerState<UniverseDetailScreen> {
   String _query = '';
   _WatchFilter _watchFilter = _WatchFilter.all;
   MediaType? _typeFilter; // null = hepsi
+  UserTag? _tagFilter; // null = tüm etiketler
+
 
   @override
   void dispose() {
@@ -83,6 +85,10 @@ class _UniverseDetailScreenState extends ConsumerState<UniverseDetailScreen> {
       if (_watchFilter == _WatchFilter.watched && !watched) return false;
       if (_watchFilter == _WatchFilter.unwatched && watched) return false;
       if (_typeFilter != null && item.type != _typeFilter) return false;
+      if (_tagFilter != null &&
+          !(progress[item.id]?.tags.contains(_tagFilter) ?? false)) {
+        return false;
+      }
       if (q.isNotEmpty && !item.title.toLowerCase().contains(q)) return false;
       return true;
     }).toList();
@@ -219,6 +225,15 @@ class _UniverseDetailScreenState extends ConsumerState<UniverseDetailScreen> {
                     onSelected: (s) => setState(
                         () => _typeFilter = s ? MediaType.series : null),
                   ),
+                  for (final tag in UserTag.values)
+  ChoiceChip(
+    showCheckmark: false,
+    avatar: Icon(tag.icon, size: 16, color: tag.color),
+    label: Text(tag.label),
+    selected: _tagFilter == tag,
+    onSelected: (s) => setState(() => _tagFilter = s ? tag : null),
+  ),
+
                 ],
               ),
             ),
