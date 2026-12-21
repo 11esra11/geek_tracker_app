@@ -209,35 +209,39 @@ class _UniverseDetailScreenState extends ConsumerState<UniverseDetailScreen> {
                 children: [
                   for (final f in _WatchFilter.values)
                     ChoiceChip(
+                      showCheckmark: false,
                       label: Text(f.label),
                       selected: _watchFilter == f,
                       onSelected: (_) => setState(() => _watchFilter = f),
                     ),
                   ChoiceChip(
+                    showCheckmark: false,
                     label: const Text('Film'),
                     selected: _typeFilter == MediaType.movie,
                     onSelected: (s) => setState(
                         () => _typeFilter = s ? MediaType.movie : null),
                   ),
                   ChoiceChip(
+                    showCheckmark: false,
                     label: const Text('Dizi'),
                     selected: _typeFilter == MediaType.series,
                     onSelected: (s) => setState(
                         () => _typeFilter = s ? MediaType.series : null),
                   ),
                   for (final tag in UserTag.values)
-  ChoiceChip(
-    showCheckmark: false,
-    avatar: Icon(tag.icon, size: 16, color: tag.color),
-    label: Text(tag.label),
-    selected: _tagFilter == tag,
-    onSelected: (s) => setState(() => _tagFilter = s ? tag : null),
-  ),
-
+                    ChoiceChip(
+                      showCheckmark: false,
+                      avatar: Icon(tag.icon, size: 16, color: tag.color),
+                      label: Text(tag.label),
+                      selected: _tagFilter == tag,
+                      onSelected: (s) =>
+                          setState(() => _tagFilter = s ? tag : null),
+                    ),
                 ],
               ),
             ),
           ),
+
 
           SliverToBoxAdapter(
             child: Padding(

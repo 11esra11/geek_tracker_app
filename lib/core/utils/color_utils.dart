@@ -7,3 +7,10 @@ Color colorFromHex(String hex) {
   final value = int.tryParse(h, radix: 16);
   return value == null ? const Color(0xFF6200EE) : Color(value);
 }
+
+/// Rengi koyulaştırır (degrade ikinci rengi için).
+Color darken(Color color, [double amount = 0.35]) {
+  final hsl = HSLColor.fromColor(color);
+  final lightness = (hsl.lightness - amount).clamp(0.0, 1.0).toDouble();
+  return hsl.withLightness(lightness).toColor();
+}

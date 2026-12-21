@@ -52,19 +52,13 @@ class _MediaDetailScreenState extends ConsumerState<MediaDetailScreen> {
     await _refresh();
   }
 
-  Future<void> _toggleTag(UserTag tag) async {
+    Future<void> _toggleTag(UserTag tag) async {
     final current = _progress!;
     final tags = {...current.tags};
     if (!tags.remove(tag)) {
+      // Puan etiketlerinden (Sevdim / İdare Eder / Sevmedim) yalnızca biri seçilebilir
+      if (tag.isRating) tags.removeWhere((t) => t.isRating);
       tags.add(tag);
-      // Sevdim, İdare Eder ve Sevmedim aynı anda seçilemez
-      if (tag == UserTag.loved) {
-        tags.removeAll([UserTag.okay, UserTag.disliked]);
-      } else if (tag == UserTag.okay) {
-        tags.removeAll([UserTag.loved, UserTag.disliked]);
-      } else if (tag == UserTag.disliked) {
-        tags.removeAll([UserTag.loved, UserTag.okay]);
-      }
     }
     await _repo.saveProgress(current.copyWith(tags: tags));
     await _refresh();

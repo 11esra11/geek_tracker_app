@@ -7,6 +7,10 @@ enum UserTag {
   skippable, // Story İçin Gereksiz
   standalone; // Bağımsız Yapım
 
+  /// Sevdim / İdare Eder / Sevmedim birbirini dışlar.
+  bool get isRating =>
+      this == UserTag.loved || this == UserTag.okay || this == UserTag.disliked;
+
   static UserTag fromString(String value) =>
       UserTag.values.firstWhere((e) => e.name == value);
 }
